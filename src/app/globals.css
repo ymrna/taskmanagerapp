@@ -8,6 +8,19 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Warna aksen Komdigi — diambil dari public/Logo_komdigi.png */
+@theme {
+  --color-komdigi-blue: #076bb0; /* biru logo */
+  --color-komdigi-cyan: #2eabe2; /* biru langit logo */
+  --color-komdigi-gold: #efc400; /* kuning logo */
+  --color-komdigi-red: #9c272a; /* merah logo */
+  --color-komdigi-gray: #616161; /* abu teks logo */
+  --color-komdigi-navy: #054f82; /* turunan gelap biru logo, untuk header */
+  --color-komdigi-cyan-ink: #0b6e9c; /* turunan gelap biru langit, untuk teks */
+  --color-komdigi-sky: #e6f0f8; /* tint biru logo */
+  --color-komdigi-aqua: #e4f4fb; /* tint biru langit logo */
+}
+
 @layer base {
   body {
     @apply bg-[#f3f6fb] text-slate-900 antialiased;

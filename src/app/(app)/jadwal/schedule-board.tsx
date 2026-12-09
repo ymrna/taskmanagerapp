@@ -60,28 +60,39 @@ export function ScheduleBoard({ data, isAdmin, currentWeek, readOnly }: Props) {
 
   // Lebar kolom tetap agar kolom sticky bisa ditumpuk.
   // Di HP kolom Tim disembunyikan (nama tim tampil di sel kegiatan) agar lebih banyak minggu terlihat.
-  const teamCol = readOnly ? "w-28 min-w-28" : "left-0 hidden w-36 min-w-36 sm:table-cell";
-  const actCol = readOnly ? "w-36 min-w-36" : "left-0 w-32 min-w-32 sm:left-36 sm:w-48 sm:min-w-48";
+  const teamCol = readOnly ? "w-24 min-w-24 max-w-24" : "left-0 hidden w-28 min-w-28 max-w-28 sm:table-cell";
+  const actCol = readOnly
+    ? "w-36 min-w-36 max-w-36"
+    : "left-0 w-32 min-w-32 max-w-32 sm:left-28 sm:w-44 sm:min-w-44 sm:max-w-44";
   const sticky = readOnly ? "" : "sticky";
+  // Kolom minggu dibuat ringkas agar ±3–4 bulan muat di layar laptop.
+  const weekCol = "w-[4.75rem] min-w-[4.75rem] max-w-[4.75rem]";
+  const monthBorder = (end: boolean) => (end ? "border-r-[3px] border-r-komdigi-navy/70" : "border-r border-r-slate-200");
 
   return (
     <>
       <div className={readOnly ? "" : "card max-h-[calc(100dvh-14rem)] min-h-64 overflow-auto"}>
-        <table className="w-full border-separate border-spacing-0 text-xs sm:text-sm">
+        <table className="border-separate border-spacing-0 text-[11px] sm:text-xs [print-color-adjust:exact]">
           <thead className={readOnly ? "" : "sticky top-0 z-20"}>
             <tr>
-              <th rowSpan={2} className={`${sticky} ${teamCol} z-10 border-r border-b border-slate-200 bg-slate-100 p-2 text-left`}>
+              <th
+                rowSpan={2}
+                className={`${sticky} ${teamCol} z-10 border-r border-b border-komdigi-navy/30 bg-komdigi-navy p-2 text-left text-white`}
+              >
                 Tim Kerja
               </th>
-              <th rowSpan={2} className={`${sticky} ${actCol} z-10 border-r border-b border-slate-200 bg-slate-100 p-2 text-left`}>
+              <th
+                rowSpan={2}
+                className={`${sticky} ${actCol} z-10 border-r-[3px] border-b border-r-komdigi-navy/70 border-b-komdigi-navy/30 bg-komdigi-navy p-2 text-left text-white`}
+              >
                 Kegiatan
               </th>
               {data.months.map((m, mi) => (
                 <th
                   key={m.month}
                   colSpan={m.weeks.length}
-                  className={`border-r-4 border-b border-r-slate-400 border-b-slate-300 p-2 text-center text-sm font-bold tracking-wide uppercase sm:text-base [print-color-adjust:exact] ${
-                    mi % 2 === 1 ? "bg-slate-700 text-white" : "bg-blue-700 text-white"
+                  className={`border-b border-white/30 px-1 py-1.5 text-center text-xs font-bold tracking-wide uppercase sm:text-sm ${monthBorder(true)} ${
+                    mi % 2 === 1 ? "bg-komdigi-cyan text-komdigi-navy" : "bg-komdigi-blue text-white"
                   }`}
                 >
                   {m.label}
@@ -93,20 +104,16 @@ export function ScheduleBoard({ data, isAdmin, currentWeek, readOnly }: Props) {
                 <th
                   key={w.start}
                   title={`${shortDate(w.start)} – ${shortDate(w.end)}`}
-                  className={`min-w-28 border-b border-slate-300 p-1 text-center font-semibold sm:min-w-32 [print-color-adjust:exact] ${
-                    w.monthEnd ? "border-r-4 border-r-slate-400" : "border-r border-r-slate-200"
-                  } ${
+                  className={`${weekCol} border-b border-b-komdigi-navy/20 px-0.5 py-1 text-center font-bold ${monthBorder(w.monthEnd)} ${
                     w.start === currentWeek
-                      ? "bg-amber-200 text-amber-950"
+                      ? "bg-komdigi-gold text-komdigi-navy"
                       : w.alt
-                        ? "bg-slate-200 text-slate-800"
-                        : "bg-blue-100 text-blue-900"
+                        ? "bg-komdigi-aqua text-komdigi-cyan-ink"
+                        : "bg-komdigi-sky text-komdigi-blue"
                   }`}
                 >
                   M{w.index}
-                  <span className="block text-[10px] font-normal opacity-75">
-                    {shortDate(w.start)}–{shortDate(w.end)}
-                  </span>
+                  <span className="block text-[10px] font-normal text-slate-600">{shortDate(w.start)}</span>
                 </th>
               ))}
             </tr>
@@ -120,29 +127,34 @@ export function ScheduleBoard({ data, isAdmin, currentWeek, readOnly }: Props) {
                     <th
                       rowSpan={rows.length}
                       scope="rowgroup"
-                      className={`${sticky} ${teamCol} z-[5] border-r border-b border-slate-200 bg-white p-2 text-left font-semibold`}
+                      className={`${sticky} ${teamCol} z-[5] border-r border-b border-slate-200 bg-komdigi-sky p-2 text-left align-middle font-semibold text-komdigi-navy`}
                     >
                       {team.name}
                     </th>
                   )}
+                  {/* Tinggi baris seragam: nama kegiatan dipotong 2 baris (lengkapnya di tooltip). */}
                   <th
                     scope="row"
-                    className={`${sticky} ${actCol} z-[5] border-r border-b border-slate-200 bg-white p-2 text-left font-normal`}
-                    title={act?.description ?? undefined}
+                    className={`${sticky} ${actCol} z-[5] h-14 border-r-[3px] border-b border-r-komdigi-navy/70 border-b-slate-200 bg-white px-2 py-1 text-left align-middle font-medium text-slate-800`}
+                    title={[act?.name, act?.description].filter(Boolean).join("\n") || undefined}
                   >
-                    {!readOnly && <span className="block text-[10px] font-semibold text-slate-500 sm:hidden">{team.name}</span>}
-                    {act ? act.name : <span className="text-slate-400 italic">Belum ada kegiatan</span>}
+                    {!readOnly && <span className="block truncate text-[10px] font-semibold text-komdigi-cyan-ink sm:hidden">{team.name}</span>}
+                    {act ? (
+                      <span className={readOnly ? "" : "line-clamp-2"}>{act.name}</span>
+                    ) : (
+                      <span className="text-slate-400 italic">Belum ada kegiatan</span>
+                    )}
                   </th>
                   {weeks.map((w) => {
                     const cellTasks = act ? (byCell.get(`${act.id}|${w.start}`) ?? []) : [];
                     return (
                       <td
                         key={w.start}
-                        className={`group border-b border-slate-200 p-1 [print-color-adjust:exact] ${
-                          w.monthEnd ? "border-r-4 border-r-slate-400" : "border-r border-r-slate-200"
-                        } ${w.start === currentWeek ? "bg-amber-50" : w.alt ? "bg-slate-100/80" : "bg-white"}`}
+                        className={`group ${weekCol} h-14 border-b border-slate-200 p-0.5 ${monthBorder(w.monthEnd)} ${
+                          w.start === currentWeek ? "bg-amber-50" : w.alt ? "bg-komdigi-aqua/50" : "bg-white"
+                        }`}
                       >
-                        <div className="flex min-h-10 flex-col gap-1">
+                        <div className="flex h-full min-h-12 flex-col gap-0.5">
                           {cellTasks.map((t) => (
                             <TaskChip
                               key={t.id}
@@ -158,7 +170,7 @@ export function ScheduleBoard({ data, isAdmin, currentWeek, readOnly }: Props) {
                               onClick={() =>
                                 setTarget({ kind: "new", activity: act, teamName: team.name, teamId: team.id, weekStart: w.start })
                               }
-                              className="rounded border border-dashed border-transparent py-0.5 text-slate-400 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus:border-blue-300 sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
+                              className="min-h-5 flex-1 rounded border border-dashed border-transparent text-slate-400 hover:border-komdigi-blue/40 hover:bg-komdigi-sky hover:text-komdigi-blue focus:border-komdigi-blue/40 sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
                               aria-label={`Tambah task ${act.name} minggu ${shortDate(w.start)}`}
                             >
                               +
@@ -205,31 +217,42 @@ function TaskChip({
   const names = task.officerIds.map((id) => officerName.get(id)).filter(Boolean) as string[];
   const content = (
     <>
-      <span className="flex items-start gap-1">
+      <span className="flex items-start gap-0.5">
         <span aria-hidden className="shrink-0">{s.symbol}</span>
-        <span className={readOnly ? "" : "line-clamp-3"}>{task.title}</span>
+        <span className={readOnly ? "" : "line-clamp-2 break-words"}>{task.title}</span>
       </span>
       {task.status === "diganti" && task.replacementType === "jadwal_ulang" && task.replacementWeek && (
-        <span className="block text-[10px] no-underline">→ dijadwal ulang ke {shortWeek(task.replacementWeek)}</span>
+        <span className="block truncate text-[10px] no-underline">→ {shortWeek(task.replacementWeek)}</span>
       )}
       {task.status === "diganti" && task.replacementType === "ganti_kegiatan" && (
-        <span className="block text-[10px]">⇄ diganti: {task.replacementActivity}</span>
+        <span className="block truncate text-[10px]">⇄ {task.replacementActivity}</span>
       )}
-      {task.fromWeek && <span className="block text-[10px] text-slate-500">← jadwal ulang dari {shortWeek(task.fromWeek)}</span>}
+      {task.fromWeek && <span className="block truncate text-[10px] text-slate-500">← {shortWeek(task.fromWeek)}</span>}
       {names.length > 0 && (
-        <span className="mt-0.5 block truncate text-[10px] text-slate-500" title={names.join(", ")}>
-          👤 {names.join(", ")}
-        </span>
+        <span className="block truncate text-[10px] text-slate-500">👤 {names.join(", ")}</span>
       )}
     </>
   );
-  const cls = `block w-full rounded border px-1.5 py-1 text-left leading-snug ${s.chip}`;
+  const tip = [
+    task.title,
+    s.label,
+    task.status === "diganti" && task.replacementType === "jadwal_ulang" && task.replacementWeek
+      ? `Dijadwal ulang ke ${shortWeek(task.replacementWeek)}`
+      : null,
+    task.status === "diganti" && task.replacementType === "ganti_kegiatan" ? `Diganti: ${task.replacementActivity}` : null,
+    task.fromWeek ? `Jadwal ulang dari ${shortWeek(task.fromWeek)}` : null,
+    names.length ? `Petugas: ${names.join(", ")}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const cls = `block w-full min-w-0 rounded border px-1 py-0.5 text-left leading-tight ${s.chip}`;
   if (readOnly) return <div className={cls}>{content}</div>;
   return (
     <button
       type="button"
       onClick={onOpen}
-      className={`${cls} hover:ring-2 hover:ring-blue-200 focus:ring-2 focus:ring-blue-300 focus:outline-none`}
+      title={tip}
+      className={`${cls} hover:ring-2 hover:ring-komdigi-blue/30 focus:ring-2 focus:ring-komdigi-blue/50 focus:outline-none`}
       aria-label={`${task.title} — ${s.label}`}
     >
       {content}
@@ -246,7 +269,7 @@ function Legend() {
         </li>
       ))}
       <li className="flex items-center gap-1">
-        <span className="inline-block h-3 w-3 rounded bg-amber-200" /> Minggu ini
+        <span className="inline-block h-3 w-3 rounded bg-komdigi-gold" /> Minggu ini
       </li>    </ul>
   );
 }
