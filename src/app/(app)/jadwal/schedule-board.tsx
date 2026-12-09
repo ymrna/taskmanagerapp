@@ -22,7 +22,10 @@ const shortWeek = (start: string) => {
 
 export function ScheduleBoard({ data, isAdmin, currentWeek, readOnly }: Props) {
   const [target, setTarget] = useState<DialogTarget | null>(null);
-  const weeks = data.months.flatMap((m) => m.weeks);
+  // Tiap minggu membawa info bulan (selang-seling warna) & apakah minggu terakhir bulannya (garis pemisah tebal).
+  const weeks = data.months.flatMap((m, mi) =>
+    m.weeks.map((w, wi) => ({ ...w, alt: mi % 2 === 1, monthEnd: wi === m.weeks.length - 1 })),
+  );
 
   const byCell = useMemo(() => {
     const map = new Map<string, TaskView[]>();
@@ -73,11 +76,13 @@ export function ScheduleBoard({ data, isAdmin, currentWeek, readOnly }: Props) {
               <th rowSpan={2} className={`${sticky} ${actCol} z-10 border-r border-b border-slate-200 bg-slate-100 p-2 text-left`}>
                 Kegiatan
               </th>
-              {data.months.map((m) => (
+              {data.months.map((m, mi) => (
                 <th
                   key={m.month}
                   colSpan={m.weeks.length}
-                  className="border-r border-b border-slate-200 bg-slate-100 p-1.5 text-center font-semibold"
+                  className={`border-r-4 border-b border-r-slate-400 border-b-slate-300 p-2 text-center text-sm font-bold tracking-wide uppercase sm:text-base [print-color-adjust:exact] ${
+                    mi % 2 === 1 ? "bg-slate-700 text-white" : "bg-blue-700 text-white"
+                  }`}
                 >
                   {m.label}
                 </th>
@@ -88,12 +93,18 @@ export function ScheduleBoard({ data, isAdmin, currentWeek, readOnly }: Props) {
                 <th
                   key={w.start}
                   title={`${shortDate(w.start)} – ${shortDate(w.end)}`}
-                  className={`min-w-28 border-r border-b border-slate-200 p-1 text-center font-medium sm:min-w-32 ${
-                    w.start === currentWeek ? "bg-blue-100 text-blue-900" : "bg-slate-50"
+                  className={`min-w-28 border-b border-slate-300 p-1 text-center font-semibold sm:min-w-32 [print-color-adjust:exact] ${
+                    w.monthEnd ? "border-r-4 border-r-slate-400" : "border-r border-r-slate-200"
+                  } ${
+                    w.start === currentWeek
+                      ? "bg-amber-200 text-amber-950"
+                      : w.alt
+                        ? "bg-slate-200 text-slate-800"
+                        : "bg-blue-100 text-blue-900"
                   }`}
                 >
                   M{w.index}
-                  <span className="block text-[10px] font-normal text-slate-500">
+                  <span className="block text-[10px] font-normal opacity-75">
                     {shortDate(w.start)}–{shortDate(w.end)}
                   </span>
                 </th>
@@ -127,9 +138,9 @@ export function ScheduleBoard({ data, isAdmin, currentWeek, readOnly }: Props) {
                     return (
                       <td
                         key={w.start}
-                        className={`group border-r border-b border-slate-200 p-1 ${
-                          w.start === currentWeek ? "bg-blue-50/60" : ""
-                        }`}
+                        className={`group border-b border-slate-200 p-1 [print-color-adjust:exact] ${
+                          w.monthEnd ? "border-r-4 border-r-slate-400" : "border-r border-r-slate-200"
+                        } ${w.start === currentWeek ? "bg-amber-50" : w.alt ? "bg-slate-100/80" : "bg-white"}`}
                       >
                         <div className="flex min-h-10 flex-col gap-1">
                           {cellTasks.map((t) => (
@@ -235,8 +246,7 @@ function Legend() {
         </li>
       ))}
       <li className="flex items-center gap-1">
-        <span className="inline-block h-3 w-3 rounded bg-blue-100" /> Minggu ini
-      </li>
-    </ul>
+        <span className="inline-block h-3 w-3 rounded bg-amber-200" /> Minggu ini
+      </li>    </ul>
   );
 }

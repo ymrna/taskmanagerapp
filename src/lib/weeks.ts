@@ -15,7 +15,7 @@ export type DateStr = string; // "YYYY-MM-DD"
 export type Week = {
   start: DateStr; // Senin
   end: DateStr; // Minggu
-  index: number; // 1..5 dalam bulan
+  index: number; // 1..52/53, nomor minggu dalam tahun (Januari s.d. Desember)
   month: MonthKey;
 };
 
@@ -68,15 +68,20 @@ export function monthOfWeek(start: DateStr): MonthKey {
   return addDays(start, 3).slice(0, 7);
 }
 
-export function weeksOfMonth(month: MonthKey): Week[] {
+/** Senin dari minggu pertama milik bulan `month` (minggu yang memuat Kamis pertama). */
+function firstWeekStart(month: MonthKey): DateStr {
   const first = `${month}-01`;
-  // Kamis pertama di bulan ini
   const dow = (toDate(first).getUTCDay() + 6) % 7; // Senin=0, Kamis=3
-  const firstThursday = addDays(first, (3 - dow + 7) % 7);
+  return addDays(first, (3 - dow + 7) % 7 - 3);
+}
+
+export function weeksOfMonth(month: MonthKey): Week[] {
+  let start = firstWeekStart(month);
+  // Nomor minggu dihitung berurutan sepanjang tahun (M1 = minggu pertama Januari).
+  const offset = Math.round((toDate(start).getTime() - toDate(firstWeekStart(`${month.slice(0, 4)}-01`)).getTime()) / (7 * DAY));
   const weeks: Week[] = [];
-  let start = addDays(firstThursday, -3);
   while (monthOfWeek(start) === month) {
-    weeks.push({ start, end: addDays(start, 6), index: weeks.length + 1, month });
+    weeks.push({ start, end: addDays(start, 6), index: offset + weeks.length + 1, month });
     start = addDays(start, 7);
   }
   return weeks;

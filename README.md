@@ -19,7 +19,7 @@ Aplikasi manajemen jadwal task untuk tim kerja: tabel **Tim Kerja → Kegiatan �
 
 ## Aturan minggu
 
-Minggu = Senin–Minggu, dan menjadi milik bulan tempat **hari Kamis**-nya jatuh (seperti ISO-8601). Setiap bulan punya 4 atau 5 minggu tanpa tumpang tindih. Task disimpan dengan `week_start` (tanggal Senin). Lihat `src/lib/weeks.ts`.
+Minggu = Senin–Minggu, dan menjadi milik bulan tempat **hari Kamis**-nya jatuh (seperti ISO-8601). Setiap bulan punya 4 atau 5 minggu tanpa tumpang tindih; nomor minggu (M1–M52/53) berurutan sepanjang tahun dari Januari hingga Desember. Task disimpan dengan `week_start` (tanggal Senin). Lihat `src/lib/weeks.ts`.
 
 ## Stack
 

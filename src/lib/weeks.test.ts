@@ -42,7 +42,16 @@ test("mondayOf & weekInfo", () => {
   assert.equal(mondayOf("2026-11-29"), "2026-11-23");
   const w = weekInfo("2026-11-23");
   assert.equal(w.month, "2026-11");
-  assert.equal(w.index, 4);
+  assert.equal(w.index, 48);
+});
+
+test("nomor minggu berurutan sepanjang tahun", () => {
+  for (const y of [2020, 2025, 2026, 2027]) {
+    const all = Array.from({ length: 12 }, (_, i) => weeksOfMonth(addMonths(`${y}-01`, i))).flat();
+    all.forEach((w, i) => assert.equal(w.index, i + 1, `${y} ${w.start}`));
+    assert.ok(all.length === 52 || all.length === 53);
+  }
+  assert.equal(weeksOfMonth("2026-02")[0].index, 6);
 });
 
 test("monthRange membatasi rentang & lintas tahun", () => {
