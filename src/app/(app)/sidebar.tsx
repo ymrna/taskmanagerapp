@@ -55,7 +55,7 @@ export function Sidebar({ user }: { user: { name: string; role: Role } }) {
   }, []);
 
   const panel = (drawer: boolean) => (
-    <div className="flex h-full flex-col bg-blue-800 text-blue-50">
+    <div className="flex h-full flex-col bg-komdigi-navy text-sky-50">
       <div className="flex items-center pr-3">
         <Link href="/" onClick={() => setOpen(false)} className="flex flex-1 items-center gap-3 px-5 pt-6 pb-5">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25">
@@ -63,13 +63,13 @@ export function Sidebar({ user }: { user: { name: string; role: Role } }) {
           </span>
           <span className="leading-tight">
             <span className="block text-base font-bold tracking-wide text-white">Montib PKP</span>
-            <span className="block text-xs text-blue-200">Jadwal Tim Kerja</span>
+            <span className="block text-xs text-sky-200">Jadwal Tim Kerja</span>
           </span>
         </Link>
         {drawer ? (
           <button
             onClick={() => setOpen(false)}
-            className="grid h-8 w-8 place-items-center rounded-lg text-blue-100 hover:bg-white/15"
+            className="grid h-8 w-8 place-items-center rounded-lg text-sky-100 hover:bg-white/15"
             aria-label="Tutup menu"
           >
             <Icon name="close" className="h-4 w-4" />
@@ -77,7 +77,7 @@ export function Sidebar({ user }: { user: { name: string; role: Role } }) {
         ) : (
           <button
             onClick={() => setSidebarHidden(true)}
-            className="grid h-8 w-8 place-items-center rounded-lg text-blue-200 hover:bg-white/15 hover:text-white"
+            className="grid h-8 w-8 place-items-center rounded-lg text-sky-200 hover:bg-white/15 hover:text-white"
             aria-label="Sembunyikan sidebar"
             title="Sembunyikan sidebar (Ctrl+B)"
           >
@@ -87,7 +87,7 @@ export function Sidebar({ user }: { user: { name: string; role: Role } }) {
       </div>
 
       <nav className="flex-1 space-y-1 px-3" aria-label="Menu utama">
-        <p className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-blue-300/80 uppercase">Menu</p>
+        <p className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-sky-300/80 uppercase">Menu</p>
         {items.map((i) => {
           const active = isActive(path, i.href);
           return (
@@ -97,10 +97,10 @@ export function Sidebar({ user }: { user: { name: string; role: Role } }) {
               onClick={() => setOpen(false)}
               aria-current={active ? "page" : undefined}
               className={`group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition ${
-                active ? "bg-white text-blue-800 shadow-md shadow-blue-950/30" : "text-blue-100 hover:bg-white/10 hover:text-white"
+                active ? "bg-white text-komdigi-navy shadow-md shadow-black/20" : "text-sky-100 hover:bg-white/10 hover:text-white"
               }`}
             >
-              <Icon name={i.icon} className={`h-5 w-5 ${active ? "text-blue-600" : "text-blue-300 group-hover:text-white"}`} />
+              <Icon name={i.icon} className={`h-5 w-5 ${active ? "text-komdigi-blue" : "text-sky-300 group-hover:text-white"}`} />
               <span className="font-medium">{i.label}</span>
             </Link>
           );
@@ -109,16 +109,16 @@ export function Sidebar({ user }: { user: { name: string; role: Role } }) {
 
       <div className="m-3 rounded-xl bg-white/10 p-3 ring-1 ring-white/10">
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sky-300 text-sm font-bold text-blue-950">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-komdigi-cyan text-sm font-bold text-komdigi-navy">
             {initials(user.name)}
           </span>
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate text-sm font-semibold text-white">{user.name}</p>
-            <p className="text-xs text-blue-200">{ROLE_LABEL[user.role]}</p>
+            <p className="text-xs text-sky-200">{ROLE_LABEL[user.role]}</p>
           </div>
           <form action={logout}>
             <button
-              className="grid h-8 w-8 place-items-center rounded-lg text-blue-200 hover:bg-white/15 hover:text-white"
+              className="grid h-8 w-8 place-items-center rounded-lg text-sky-200 hover:bg-white/15 hover:text-white"
               aria-label="Keluar"
               title="Keluar"
             >
@@ -136,7 +136,7 @@ export function Sidebar({ user }: { user: { name: string; role: Role } }) {
       <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-64 lg:block lg:sidebar-hidden:hidden">{panel(false)}</aside>
 
       {/* HP, atau desktop saat sidebar disembunyikan: bar atas + drawer */}
-      <div className="no-print sticky top-0 z-40 flex items-center gap-3 bg-blue-800 px-3 py-2.5 text-white shadow-md lg:hidden lg:sidebar-hidden:flex">
+      <div className="no-print sticky top-0 z-40 flex items-center gap-3 bg-komdigi-navy px-3 py-2.5 text-white shadow-md lg:hidden lg:sidebar-hidden:flex">
         <button
           onClick={() => setOpen(true)}
           className="grid h-9 w-9 place-items-center rounded-lg hover:bg-white/15"
@@ -146,7 +146,7 @@ export function Sidebar({ user }: { user: { name: string; role: Role } }) {
           <Icon name="menu" />
         </button>
         <span className="font-semibold">{current?.label ?? "Montib PKP"}</span>
-        <span className="ml-auto text-xs text-blue-200">Montib PKP</span>
+        <span className="ml-auto text-xs text-sky-200">Montib PKP</span>
         <button
           onClick={() => setSidebarHidden(false)}
           className="hidden h-9 w-9 place-items-center rounded-lg hover:bg-white/15 lg:grid"
@@ -169,8 +169,8 @@ export function Sidebar({ user }: { user: { name: string; role: Role } }) {
 export function SidebarSkeleton() {
   return (
     <>
-      <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-64 bg-blue-800 lg:block lg:sidebar-hidden:hidden" />
-      <div className="no-print sticky top-0 z-40 h-14 bg-blue-800 lg:hidden lg:sidebar-hidden:block" />
+      <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-64 bg-komdigi-navy lg:block lg:sidebar-hidden:hidden" />
+      <div className="no-print sticky top-0 z-40 h-14 bg-komdigi-navy lg:hidden lg:sidebar-hidden:block" />
     </>
   );
 }

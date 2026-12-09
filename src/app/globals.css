@@ -29,7 +29,7 @@
 
 @utility input {
   @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-xs outline-none
-    focus:border-blue-500 focus:ring-2 focus:ring-blue-200 disabled:bg-slate-100;
+    focus:border-komdigi-blue focus:ring-2 focus:ring-komdigi-cyan/30 disabled:bg-slate-100;
 }
 @utility label {
   @apply mb-1 block text-xs font-medium text-slate-600;
@@ -39,10 +39,10 @@
     disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-blue-700 text-white shadow-sm hover:bg-blue-800;
+  @apply btn bg-komdigi-blue text-white shadow-sm hover:bg-komdigi-navy;
 }
 @utility btn-secondary {
-  @apply btn border border-slate-200 bg-white text-slate-700 shadow-xs hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700;
+  @apply btn border border-slate-200 bg-white text-slate-700 shadow-xs hover:border-komdigi-blue/30 hover:bg-komdigi-sky hover:text-komdigi-blue;
 }
 @utility btn-danger {
   @apply btn border border-rose-200 bg-white text-rose-700 hover:bg-rose-50;
